@@ -1,6 +1,6 @@
-const CACHE = 'kochvei-v2';
+const CACHE = 'kochvei-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.json',
-  'icons/icon.svg', 'shopping/', 'shopping/shopping.css?v=1', 'shopping/shopping.js?v=1', 'config.js?v=9'];
+  'icons/icon.svg', 'shopping/', 'shopping/shopping.css?v=1', 'shopping/shopping.js?v=2', 'config.js?v=9'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
