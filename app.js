@@ -345,10 +345,12 @@
     return '<div class="av ' + (size || 'm') + '" style="background:' + esc(m.color || '#0F2A5F') + ';color:' + onColor(m.color || '#0F2A5F') + '">' + esc((m.name || '?').trim().charAt(0)) + '</div>';
   }
   function greet() { var h = new Date().getHours(); return h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : 'ערב טוב'; }
+  // רשימת הקניות: להורים תמיד, לילדים רק אם הורה אישר
+  function canShop(m) { return !!m && (m.role === 'parent' || !!m.shop); }
   function nav(items) {
     return '<nav class="nav" aria-label="ניווט"><div class="nav-in">' + items.map(function (it) {
       return '<button data-act="tab" data-id="' + it[0] + '"' + (ui.tab === it[0] ? ' aria-current="page"' : '') + '>' + ic(it[1], 24) + '<span>' + it[2] + '</span>' + (it[3] ? '<b class="cnt">' + it[3] + '</b>' : '') + '</button>';
-    }).join('') + '<a href="shopping/">' + ic('cart', 24) + '<span>קניות</span></a></div></nav>';
+    }).join('') + (canShop(meM()) ? '<a href="shopping/">' + ic('cart', 24) + '<span>קניות</span></a>' : '') + '</div></nav>';
   }
   function bar(pct, cls) { return '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>'; }
 
@@ -673,7 +675,7 @@
     var html = parentHero(p, esc(S.family.name), kids().length + ' ילדים · ' + parents().length + ' הורים') + '<div class="main">';
     html += '<h2 class="sec-title">' + ic('users') + 'בני המשפחה</h2><div class="list">';
     members().forEach(function (m) {
-      var sub = m.role === 'parent' ? 'הורה' : ('יתרה ' + balance(m.id) + ' נק׳ · ' + (m.mode === 'young' ? 'תצוגה לקטנים' : 'תצוגה רגילה') + (m.pin ? ' · עם קוד' : ''));
+      var sub = m.role === 'parent' ? 'הורה' : ('יתרה ' + balance(m.id) + ' נק׳ · ' + (m.mode === 'young' ? 'תצוגה לקטנים' : 'תצוגה רגילה') + (m.pin ? ' · עם קוד' : '') + (m.shop ? ' · קניות' : ''));
       html += '<button class="item" data-act="memberForm" data-id="' + m.id + '" style="border:none;text-align:right;width:100%">' + av(m, 's') + '<div class="txt"><span class="ttl">' + esc(m.name) + '</span><span class="muted small">' + sub + '</span></div>' + ic('edit', 18) + '</button>';
     });
     html += '</div><div class="btns"><button class="btn" data-act="memberForm" data-role="kid">' + ic('plus', 18) + 'ילד/ה</button><button class="btn ghost" data-act="memberForm" data-role="parent">' + ic('plus', 18) + 'הורה</button></div>';
@@ -761,7 +763,7 @@
       '<div class="field"><label for="m-name">שם</label><input class="inp" id="m-name" name="name" required maxlength="20" value="' + esc(m.name || '') + '"></div>' +
       '<div class="field"><span class="lbl">צבע</span><div class="seg swatch">' + COLORS.map(function (c) { return '<label><input type="radio" name="color" value="' + c + '"' + (m.color === c ? ' checked' : '') + ' aria-label="צבע"><span style="background:' + c + '"></span></label>'; }).join('') + '</div></div>' +
       '<div class="field"><label for="m-pin">' + (isKid ? 'קוד כניסה (לא חובה)' : 'קוד הורה (4 ספרות)') + '</label><input class="inp pin" id="m-pin" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"' + (!isKid && !id ? ' required' : '') + '><span class="hint">' + (id ? 'השאירו ריק כדי לא לשנות' + (isKid && m.pin ? '. לביטול הקוד הקלידו 0000' : '') : isKid ? 'בלי קוד, הילד נכנס בלחיצה על התמונה' : '') + '</span></div>' +
-      (isKid ? '<div class="field"><span class="lbl">תצוגה</span><div class="seg">' + seg('mode', 'big', 'רגילה', m.mode !== 'young') + seg('mode', 'young', 'לקטנים (גדול ופשוט)', m.mode === 'young') + '</div></div>' : '') +
+      (isKid ? '<div class="field"><span class="lbl">תצוגה</span><div class="seg">' + seg('mode', 'big', 'רגילה', m.mode !== 'young') + seg('mode', 'young', 'לקטנים (גדול ופשוט)', m.mode === 'young') + '</div></div>' + tog('shop', 'גישה לרשימת הקניות', m.shop) : '') +
       '<button class="btn block" type="submit">שמירה</button>' +
       (id && id !== me ? '<button class="btn danger block" type="button" data-act="delMember" data-id="' + id + '">הסרה מהמשפחה</button>' : '') +
       '<button class="linkbtn" type="button" data-act="closeModal">ביטול</button></form>';
@@ -1016,7 +1018,7 @@
       var id = f.dataset.id || uid(), old = S.members[id] || {}, role = f.dataset.role, pin = f.elements.pin.value.trim();
       if (pin && !/^\d{4}$/.test(pin)) return toast('הקוד צריך להיות 4 ספרות');
       var color = f.querySelector('input[name=color]:checked');
-      var m = { id: id, name: f.elements.name.value.trim(), role: role, av: old.av || (role === 'kid' ? defAv() : null), seenLv: old.seenLv || 1, remind: old.remind || null, color: color ? color.value : (old.color || COLORS[0]), pin: old.pin || null, mode: role === 'kid' ? f.querySelector('input[name=mode]:checked').value : null, c: old.c || now(), u: now() };
+      var m = { id: id, name: f.elements.name.value.trim(), role: role, av: old.av || (role === 'kid' ? defAv() : null), seenLv: old.seenLv || 1, remind: old.remind || null, color: color ? color.value : (old.color || COLORS[0]), pin: old.pin || null, mode: role === 'kid' ? f.querySelector('input[name=mode]:checked').value : null, shop: role === 'kid' && f.elements.shop.checked, c: old.c || now(), u: now() };
       if (pin) m.pin = (role === 'kid' && pin === '0000') ? null : pin;
       S.members[id] = m;
       closeModal(); commit(f.dataset.id ? 'עודכן' : m.name + ' נוסף/ה למשפחה');

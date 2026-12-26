@@ -143,7 +143,10 @@ function open(c){code=c;ls.set('hs:shopcode',c);S={v:1,items:{},staples:{}};try{
 $('join').onsubmit=async e=>{e.preventDefault();const c=$('fc').value.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
  if(c.length!==19)return toast('קוד משפחה צריך 16 תווים');
  try{(await rpc('hs_get',{p_code:c}))?open(await derive(c)):toast('לא נמצאה משפחה עם הקוד הזה')}catch{toast('אין חיבור לשרת, נסו שוב')}};
-(async()=>{const m=location.hash.match(/^#s=(SHOP-[0-9a-f]{32})$/),fam=ls.get('hs:code');
+// מכשיר שמחובר כילד נכנס רק אם הורה אישר לו (members[id].shop בכוכבי הבית)
+function kidLocked(){try{const k=JSON.parse(ls.get('hs:state')).members[ls.get('hs:me')];return k?.role==='kid'&&!k.shop}catch{return false}}
+(async()=>{if(kidLocked()){$('locked').hidden=false;return}
+ const m=location.hash.match(/^#s=(SHOP-[0-9a-f]{32})$/),fam=ls.get('hs:code');
  if(m){history.replaceState(null,'',location.pathname);return open(m[1])}
  if(fam&&fam!=='local')return open(await derive(fam));
  const s=ls.get('hs:shopcode');if(s)return open(s);$('join').hidden=false})();

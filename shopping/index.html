@@ -24,6 +24,7 @@
 <p>המכשיר הזה עוד לא מחובר לכוכבי הבית. מדביקים כאן את קוד המשפחה: בכוכבי הבית, מסך "משפחה", תחת "סנכרון וגיבוי".</p>
 <label for="fc">קוד משפחה</label><input id="fc" dir="ltr" autocomplete="off" required placeholder="XXXX-XXXX-XXXX-XXXX">
 <button class="p">חיבור</button></form>
+<div id="locked" hidden><h2>רשימת הקניות סגורה כאן</h2><p>הורה יכול לפתוח אותה בכוכבי הבית: מסך "משפחה", לחיצה על השם, "גישה לרשימת הקניות".</p><a href="../">חזרה לכוכבי הבית</a></div>
 <div id="view" hidden>
 <div id="quick" hidden><p id="ql"></p><div id="chips"></div></div>
 <div id="list"></div><div id="cart"></div><div id="acts"></div>
@@ -38,8 +39,8 @@
 <label class="ck" id="pl"><input type="checkbox" id="ep"> מוצר קבוע</label>
 <div class="db"><button class="p">שמירה</button><button type="button" id="del"></button><button type="button" id="x">ביטול</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tm"></span><button id="undo">ביטול</button></div>
-<script src="../config.js?v=9"></script>
-<script src="shopping.js?v=2"></script>
+<script src="../config.js?v=10"></script>
+<script src="shopping.js?v=3"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
 </body>
 </html>
