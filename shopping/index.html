@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E5BD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="קניות">
+<meta name="description" content="רשימת קניות משותפת לכל הבית">
+<meta name="referrer" content="no-referrer">
+<title>רשימת קניות · כוכבי הבית</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="shopping.css?v=1">
+</head>
+<body>
+<header><div class="w"><div><h1 id="title">רשימת קניות</h1><p id="stat" aria-live="polite"></p></div><p id="sync"></p></div></header>
+<div class="add" id="addbar" hidden><form id="form" class="w"><input id="q" autocomplete="off" enterkeyhint="done" aria-label="מוצר להוספה"><button id="go" class="y">הוספה</button></form></div>
+<main class="w">
+<form id="join" hidden>
+<h2>חיבור למשפחה</h2>
+<p>המכשיר הזה עוד לא מחובר לכוכבי הבית. מדביקים כאן את קוד המשפחה: בכוכבי הבית, מסך "משפחה", תחת "סנכרון וגיבוי".</p>
+<label for="fc">קוד משפחה</label><input id="fc" dir="ltr" autocomplete="off" required placeholder="XXXX-XXXX-XXXX-XXXX">
+<button class="p">חיבור</button></form>
+<div id="view" hidden>
+<div id="quick" hidden><p id="ql"></p><div id="chips"></div></div>
+<div id="list"></div><div id="cart"></div><div id="acts"></div>
+</div>
+</main>
+<nav id="nav" hidden><button data-tab="list">הרשימה</button><button data-tab="fixed">קבועים</button><a href="../">כוכבי הבית</a></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="ef"><h2 id="dt"></h2>
+<label for="en">שם</label><input id="en" required maxlength="80">
+<label for="eq">כמות</label><input id="eq" maxlength="20" placeholder="2 או 1 ק״ג">
+<label for="et">הערה</label><input id="et" maxlength="120" placeholder="למשל: בלי סוכר">
+<label for="ec">מחלקה</label><select id="ec"></select>
+<label class="ck" id="pl"><input type="checkbox" id="ep"> מוצר קבוע</label>
+<div class="db"><button class="p">שמירה</button><button type="button" id="del"></button><button type="button" id="x">ביטול</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="undo">ביטול</button></div>
+<script src="../config.js?v=9"></script>
+<script src="shopping.js?v=1"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})})</script>
+</body>
+</html>

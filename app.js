@@ -72,6 +72,7 @@
     ball: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    cart: '<path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/>',
     logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -347,7 +348,7 @@
   function nav(items) {
     return '<nav class="nav" aria-label="ניווט"><div class="nav-in">' + items.map(function (it) {
       return '<button data-act="tab" data-id="' + it[0] + '"' + (ui.tab === it[0] ? ' aria-current="page"' : '') + '>' + ic(it[1], 24) + '<span>' + it[2] + '</span>' + (it[3] ? '<b class="cnt">' + it[3] + '</b>' : '') + '</button>';
-    }).join('') + '</div></nav>';
+    }).join('') + '<a href="shopping/">' + ic('cart', 24) + '<span>קניות</span></a></div></nav>';
   }
   function bar(pct, cls) { return '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>'; }
 

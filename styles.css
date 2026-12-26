@@ -129,7 +129,7 @@ h1,h2,h3{margin:0}
 /* nav */
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(env(safe-area-inset-bottom) + 8px);z-index:5}
 .nav-in{display:flex;justify-content:space-around;width:100%;max-width:560px}
-.nav button{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;min-height:48px;justify-content:center;font-size:12px;color:var(--muted);position:relative}
+.nav button,.nav a{border:none;background:none;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;min-height:48px;justify-content:center;font-size:12px;color:var(--muted);position:relative}
 .nav button[aria-current="page"]{color:var(--blue);font-weight:700}
 .nav .cnt{position:absolute;top:2px;left:14px;background:var(--yellow);color:var(--navy);border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 
